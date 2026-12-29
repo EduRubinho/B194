@@ -1,6 +1,6 @@
 import { listPackage, statFile, extractFile } from '@electron/asar'
 import { readFile, stat } from 'node:fs/promises'
-import { resolve, join } from 'node:path'
+import { resolve, join, normalize } from 'node:path'
 import assert from 'node:assert/strict'
 
 const archive = resolve(
@@ -10,7 +10,7 @@ const archive = resolve(
       : 'dist/win-unpacked/resources/app.asar')
 )
 const entries = listPackage(archive).map((name) => name.replaceAll('\\', '/').replace(/^\//, ''))
-const files = entries.filter((name) => !statFile(archive, name).files)
+const files = entries.filter((name) => !statFile(archive, normalize(name)).files)
 for (const name of files) {
   assert.ok(
     name === 'package.json' || name.startsWith('out/') || name.startsWith('node_modules/'),
@@ -22,7 +22,7 @@ for (const name of files) {
     `Configuración privada: ${name}`
   )
   if (/\.(?:json|js|mjs|cjs|pem|key|txt)$/.test(name)) {
-    const value = extractFile(archive, name).toString('utf8')
+    const value = extractFile(archive, normalize(name)).toString('utf8')
     assert.ok(
       !/-{5}BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-{5}/.test(value),
       `Clave privada en el paquete: ${name}`
@@ -50,7 +50,11 @@ const native = files.filter(
 )
 assert.ok(native.length > 0, 'Falta el módulo nativo de SQLite')
 for (const name of native) {
-  assert.equal(statFile(archive, name).unpacked, true, `Binario nativo dentro del ASAR: ${name}`)
+  assert.equal(
+    statFile(archive, normalize(name)).unpacked,
+    true,
+    `Binario nativo dentro del ASAR: ${name}`
+  )
   assert.ok((await stat(join(archive + '.unpacked', name))).size > 0)
 }
 const sourcePackage = JSON.parse(await readFile('package.json', 'utf8'))
