@@ -1,13 +1,14 @@
 # Control de asistencia · Bomberos del Perú
 
 Aplicación de escritorio desarrollada en JavaScript con Electron, React y electron-vite.
-**Estado: fase 9 preparada**, instalador NSIS x64 para Windows y flujo de GitHub Actions
-con pruebas del paquete y conservación de datos. La ejecución remota y el `.exe` dependen
-de conectar el repositorio. La sincronización de la fase 8 fue confirmada por el usuario.
+**Estado: instalador Windows x64 generado y verificado en GitHub Actions.**
+Las 90 pruebas, el diagnóstico de la app empaquetada y la instalación/reinstalación/desinstalación
+pasaron en Windows CI. La sincronización con Google fue confirmada por el usuario.
+Quedan la firma digital de editor y las pruebas manuales en equipos Windows 10/11.
 
 ## Requisitos
 
-- Node.js 24 LTS y npm. Si usas nvm, ejecuta `nvm use` en esta carpeta.
+- Node.js 24 LTS (24.15.0 o posterior) y npm. Si usas nvm, ejecuta `nvm use` en esta carpeta.
 - macOS para el desarrollo actual. Equipo comprobado: Apple Silicon (arm64).
 - Internet para instalar dependencias. La aplicación de esta fase utiliza recursos locales.
 
@@ -136,13 +137,13 @@ coincidencias (hasta 50 000 asistencias), aunque solo se muestre una página.
 6. **Administración (completa):** personal, correcciones auditadas, configuración y backups.
 7. **Historial y reportes (completa):** filtros compartidos, horas por periodo y exportación con ExcelJS.
 8. **Sincronización (implementada):** cola, UUID, credencial cifrada y Google Sheets API; el usuario confirmó el envío.
-9. **Distribución (preparada):** NSIS x64, GitHub Actions y pruebas automáticas del ejecutable/instalador. Falta ejecutar CI y validar Windows 10/11.
+9. **Distribución (verificada en CI):** instalador NSIS x64 generado, aplicación empaquetada e instalación/reinstalación/desinstalación comprobadas en Windows. Pendientes firma y pruebas manuales en Windows 10/11.
 
 Las dependencias y el lockfile incluyen las herramientas de las nueve fases. El desarrollo
 continúa en macOS; el instalador Windows se compila en GitHub Actions, sin máquinas virtuales
 locales. Las instrucciones y limitaciones están en [docs/distribucion-windows.md](docs/distribucion-windows.md).
 
-La carpeta está inicializada como repositorio Git local, rama `main`, sin remoto conectado.
+El proyecto está conectado a [EduRubinho/B194](https://github.com/EduRubinho/B194), rama `main`.
 No subas contraseñas, credenciales de Google, bases de datos ni archivos `.env` al repositorio.
 `electron-builder` solo empaqueta `out`, `package.json` y dependencias de producción.
 
@@ -167,7 +168,7 @@ En una terminal normal basta con `npm run dev`.
 
 La auditoría npm de la fase 9 informó **0 vulnerabilidades** tras actualizar las dependencias
 transitivas de empaquetado mediante overrides acotados: `semver` 7.8.6, `minimatch` 11.0.31
-y `tar` 8.2.3. Se comprobó el empaquetado y el arranque con esas versiones. No se aplicó
+y `tar` 8.2.3, junto con `node-gyp` 13.2.0 compatible con esa versión de tar. Se comprobó el empaquetado y el arranque con esas versiones. No se aplicó
 `npm audit fix --force`.
 
 ExcelJS mantiene `unzipper` 0.12.5 y `uuid` 11.1.1. Los iconos se generan desde `build/icon.svg`
@@ -180,5 +181,8 @@ npm run verify:package
 npm run smoke:installed -- "dist/mac-arm64/Control de Asistencia.app/Contents/MacOS/Control de Asistencia"
 ```
 
-La app empaquetada se verificó en macOS. El instalador Windows, su firma y las pruebas
-manuales en Windows 10/11 requieren completar el flujo descrito en la guía de distribución.
+La app empaquetada se verificó en macOS y Windows CI. Descarga el instalador y su SHA256 desde
+[la ejecución aprobada de GitHub Actions](https://github.com/EduRubinho/B194/actions/runs/52577600290)
+o utiliza el archivo guardado en `dist/sistema-asistencia-1.0.0-windows-x64-setup.exe`.
+La firma de editor y las pruebas manuales en equipos Windows 10/11 siguen pendientes;
+consulta la guía de distribución.

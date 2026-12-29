@@ -1,9 +1,21 @@
 # Distribución Windows · Fase 9
 
-La configuración del instalador y el flujo de CI están preparados. La ejecución remota y el
-archivo `.exe` quedan pendientes de conectar un repositorio de GitHub y ejecutar el workflow.
+El instalador **1.0.0 x64** fue generado y verificado en
+[GitHub Actions, ejecución 52577600290](https://github.com/EduRubinho/B194/actions/runs/52577600290)
+el 29/12/2026, desde el commit `27ec73110d9551f1c3815bdca3b4941473be5724`.
+Pasaron las 90 pruebas, lint, auditoría, revisión del ASAR, diagnóstico de la aplicación Windows
+y la instalación/reinstalación/desinstalación conservando el archivo testigo de datos.
 La sincronización con Google fue confirmada por el usuario; las pruebas de distribución no
-usan su cuenta de servicio ni escriben en su hoja.
+usaron su cuenta de servicio ni escribieron en su hoja.
+
+El artefacto [asistencia-windows-x64-3](https://github.com/EduRubinho/B194/actions/runs/52577600290/artifacts/18167143916)
+contiene el `.exe` y su SHA256. Requiere iniciar sesión en GitHub y tiene la retención de 14 días
+configurada por el workflow. También se guardan los archivos descargados en `dist/` local.
+El SHA256 del instalador descargado se verificó contra el del artefacto:
+
+```text
+a685c21df31c92521945ff52744f2b922d1b8c91d7dc51d2e5c3cd7da0129626
+```
 
 ## Destino e identidad
 
@@ -18,14 +30,14 @@ ubicación usada desde el desarrollo. En Windows corresponde a `%APPDATA%\sistem
 en macOS, a `~/Library/Application Support/sistema-asistencia`. La base no se guarda dentro de
 la carpeta de instalación. Cambiar el nombre comercial o reinstalar no cambia esa ruta.
 
+El usuario final no necesita instalar Node.js, npm ni SQLite por separado.
 El instalador no abre automáticamente la aplicación al terminar. La configuración
 `deleteAppDataOnUninstall: false` conserva datos al desinstalar. El icono rojo con llama es
 provisional y reemplaza al de Electron; se genera desde `build/icon.svg` con `npm run icons`.
 
 ## Obtener el instalador con GitHub Actions
 
-1. Conecta GitHub y selecciona o crea un repositorio para este proyecto, preferentemente privado.
-   La carpeta ya está inicializada como repositorio Git local en la rama `main`.
+1. Usa el repositorio conectado [EduRubinho/B194](https://github.com/EduRubinho/B194), rama `main`.
 2. Sube el código revisado y `package-lock.json`. No subas la base local, la carpeta `dist`,
    archivos de credenciales ni el JSON de Google. El flujo de Windows no necesita secretos de Google.
 3. En el repositorio, abre **Actions → Instalador Windows → Run workflow**. También se ejecuta
@@ -37,7 +49,7 @@ provisional y reemplaza al de Electron; se genera desde `build/icon.svg` con `np
 
 El workflow usa `windows-2022`, Node 24, `npm ci` y versiones de acciones fijadas por SHA.
 Tiene permisos de lectura del repositorio; checkout no conserva credenciales en el directorio.
-Instala dependencias nativas para Windows, ejecuta pruebas/lint/auditoría, compila y empaqueta
+Instala dependencias nativas para Windows (con `node-gyp` 13.2.0, compatible con tar 8), ejecuta pruebas/lint/auditoría, compila y empaqueta
 con `--publish never`. Solo conserva el instalador como artefacto después de superar las pruebas.
 Los artefactos caducan a los 14 días; guarda una copia aprobada para distribuirla.
 
@@ -125,9 +137,9 @@ real, revisión del ASAR y diagnóstico del ejecutable empaquetado. Hay una copi
 previa a la fase 9 dentro de `userData/data/backups`. No se modificaron usuarios ni asistencias
 reales para probar el instalador.
 
-Pendiente: ejecución de este workflow en el repositorio, instalador `.exe` generado y probado
-en CI, firma digital de editor y pruebas manuales en Windows 10/11. No se declara una ejecución
-remota ni compatibilidad comprobada en Windows hasta disponer de esos resultados.
+Pendiente: firma digital de editor y pruebas manuales en equipos Windows 10/11.
+La ejecución aprobada usa Windows Server 2022 en GitHub; no certifica por sí sola todos los
+controladores, escalas de pantalla o equipos de la compañía.
 
 ## Lista previa a la entrega
 
@@ -136,7 +148,7 @@ remota ni compatibilidad comprobada en Windows hasta disponer de esos resultados
 - [x] Paquete real y módulo nativo SQLite revisados.
 - [x] Diagnóstico de la app empaquetada con perfil aislado.
 - [x] Copia de seguridad previa y plan de reversión.
-- [ ] Repositorio conectado y workflow Windows completado.
-- [ ] NSIS instalado/reinstalado/desinstalado correctamente en CI.
+- [x] Repositorio conectado y workflow Windows completado.
+- [x] NSIS instalado/reinstalado/desinstalado correctamente en CI.
 - [ ] Pruebas manuales en Windows 10 y 11.
 - [ ] Firma de editor para distribución pública.
