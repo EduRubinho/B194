@@ -1,7 +1,7 @@
 {
   "name": "sistema-asistencia",
   "version": "1.0.0",
-  "description": "Aplicación de escritorio para el control de asistencia de una compañía de bomberos del Perú",
+  "description": "Aplicaci\u00f3n de escritorio para el control de asistencia de una compa\u00f1\u00eda de bomberos del Per\u00fa",
   "main": "./out/main/index.js",
   "scripts": {
     "format": "prettier --write .",
@@ -53,7 +53,7 @@
     "yaml": "^2.9.1"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "overrides": {
     "exceljs": {
@@ -62,10 +62,11 @@
     },
     "semver@>=7 <8": "7.8.6",
     "minimatch@>=7 <12": "11.0.31",
-    "tar@>=7 <8": "8.2.3"
+    "tar@>=7 <8": "8.2.3",
+    "node-gyp": "13.2.0"
   },
   "author": {
-    "name": "Equipo de la compañía de bomberos"
+    "name": "Equipo de la compa\u00f1\u00eda de bomberos"
   },
   "private": true
 }
