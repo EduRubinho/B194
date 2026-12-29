@@ -1,0 +1,71 @@
+{
+  "name": "sistema-asistencia",
+  "version": "1.0.0",
+  "description": "Aplicación de escritorio para el control de asistencia de una compañía de bomberos del Perú",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint --cache .",
+    "test": "node --test",
+    "rebuild": "electron-builder install-app-deps",
+    "start": "electron-vite preview",
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "postinstall": "install-electron && electron-builder install-app-deps",
+    "build:unpack": "npm run build && electron-builder --dir --publish never",
+    "build:win": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "build:mac": "npm run build && electron-builder --mac dir --arm64 --publish never",
+    "build:linux": "npm run build && electron-builder --linux AppImage --publish never",
+    "icons": "node scripts/generate-icons.mjs",
+    "verify:source": "node scripts/verify-source.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "smoke:installed": "node scripts/smoke-installed.mjs",
+    "release:checks": "npm run verify:source && npm test && npm run lint && npm audit --audit-level=moderate && npm run build"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "exceljs": "^4.4.0",
+    "google-auth-library": "^11.4.1",
+    "lucide-react": "^1.96.0"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config": "^3.0.0",
+    "@electron-toolkit/eslint-config-prettier": "^3.0.1",
+    "@electron/asar": "^3.4.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^44.7.2",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^6.0.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "prettier": "^3.9.10",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.4",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "exceljs": {
+      "unzipper": "0.12.5",
+      "uuid": "11.1.1"
+    },
+    "semver@>=7 <8": "7.8.6",
+    "minimatch@>=7 <12": "11.0.31",
+    "tar@>=7 <8": "8.2.3"
+  },
+  "author": {
+    "name": "Equipo de la compañía de bomberos"
+  },
+  "private": true
+}

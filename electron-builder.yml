@@ -1,0 +1,45 @@
+appId: pe.bomberos.asistencia
+productName: Control de Asistencia
+directories:
+  buildResources: build
+  output: dist
+asar: true
+files:
+  - out/**
+  - package.json
+asarUnpack:
+  - node_modules/better-sqlite3/**/*.node
+npmRebuild: true
+win:
+  executableName: sistema-asistencia
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  artifactName: ${name}-${version}-windows-${arch}-setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  runAfterFinish: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Control de Asistencia
+  uninstallDisplayName: Control de Asistencia
+  installerLanguages:
+    - es_ES
+  language: '3082'
+mac:
+  icon: build/icon.icns
+  entitlementsInherit: build/entitlements.mac.plist
+  notarize: false
+  target:
+    - dir
+linux:
+  icon: build/icon.png
+  target:
+    - AppImage
+  category: Utility
