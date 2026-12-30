@@ -1,4 +1,4 @@
-import companyEmblem from '../../../../resources/company-emblem.jpg'
+import companyEmblem from '../../../../resources/company-emblem.png'
 import { formatDate, formatTime } from '../utils/dateTime'
 
 export default function CompanyHeader({ now, company }) {

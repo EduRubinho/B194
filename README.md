@@ -170,7 +170,7 @@ transitivas de empaquetado mediante overrides acotados: `semver` 7.8.6, `minimat
 y `tar` 8.2.3, junto con `node-gyp` 13.2.0 compatible con esa versión de tar. Se comprobó el empaquetado y el arranque con esas versiones. No se aplicó
 `npm audit fix --force`.
 
-ExcelJS mantiene `unzipper` 0.12.5 y `uuid` 11.1.1. Los iconos se generan desde `resources/company-emblem.jpg`
+ExcelJS mantiene `unzipper` 0.12.5 y `uuid` 11.1.1. Los iconos se generan desde `resources/company-emblem.png`
 con `npm run icons`. Para ejecutar la revisión previa de distribución:
 
 ```bash

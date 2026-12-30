@@ -1,9 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { Resvg } from '@resvg/resvg-js'
 
-const emblem = await readFile(new URL('../resources/company-emblem.jpg', import.meta.url))
-// Mantener las proporciones del escudo; el JPEG original queda intacto.
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="white"/><image x="32" y="32" width="960" height="960" preserveAspectRatio="xMidYMid meet" href="data:image/jpeg;base64,${emblem.toString('base64')}"/></svg>`
+const emblem = await readFile(new URL('../resources/company-emblem.png', import.meta.url))
+// Mantener las proporciones del escudo; el PNG original conserva su transparencia.
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><image x="32" y="32" width="960" height="960" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,${emblem.toString('base64')}"/></svg>`
 await writeFile(new URL('../build/icon.svg', import.meta.url), svg)
 const png = (width) => new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng()
 await writeFile(new URL('../build/icon.png', import.meta.url), png(512))
@@ -40,4 +40,4 @@ const icns = Buffer.alloc(8)
 icns.write('icns')
 icns.writeUInt32BE(8 + blocks.reduce((sum, b) => sum + b.length, 0), 4)
 await writeFile(new URL('../build/icon.icns', import.meta.url), Buffer.concat([icns, ...blocks]))
-console.log('Iconos PNG, ICO e ICNS generados desde resources/company-emblem.jpg.')
+console.log('Iconos PNG, ICO e ICNS generados desde resources/company-emblem.png.')

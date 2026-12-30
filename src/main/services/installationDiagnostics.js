@@ -74,8 +74,8 @@ export async function runInstallationDiagnostics({ window, database, safeStorage
   await waitFor('Boolean(document.querySelector(".system-about-trigger"))')
   assert.equal(await evaluate('window.appInfo.version'), version)
   await waitFor('document.querySelector(".company-symbol").complete')
-  assert.equal(await evaluate('document.querySelector(".company-symbol").naturalWidth'), 500)
-  assert.equal(await evaluate('document.querySelector(".company-symbol").naturalHeight'), 644)
+  assert.equal(await evaluate('document.querySelector(".company-symbol").naturalWidth'), 1105)
+  assert.equal(await evaluate('document.querySelector(".company-symbol").naturalHeight'), 1423)
   assert.equal(
     await evaluate('document.querySelector(".system-about-popover").matches(":popover-open")'),
     false

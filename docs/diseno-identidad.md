@@ -5,7 +5,7 @@ texto secundario #606975 y borde #e2e5e9. Se conserva la tipografía del sistema
 composición del inicio, asistencia y Administración.
 
 El escudo proporcionado por el usuario es la fuente única de la identidad. Se conserva
-íntegro, con sus proporciones y fondo original, en `resources/company-emblem.jpg`. El
+íntegro, con sus proporciones y transparencia originales, en `resources/company-emblem.png`. El
 encabezado mantiene su espacio actual de 52 × 56 px. Los formatos PNG, ICO e ICNS y el
 SVG contenedor se generan desde esta imagen para ventana, aplicación e instalador.
 
