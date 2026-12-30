@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import ExcelJS from 'exceljs'
+import { once } from 'node:events'
+import { setTimeout } from 'node:timers/promises'
 
 // Solo se invoca con --diagnostico, después de fijar un perfil temporal nuevo en main.
 // Utiliza los mismos IPC de la interfaz y no importa credenciales ni inicia sincronización.
-export async function runInstallationDiagnostics({ window, database, safeStorage }) {
+export async function runInstallationDiagnostics({ window, database, safeStorage, version }) {
   const checks = []
   async function evaluate(expression) {
     return window.webContents.executeJavaScript(expression)
@@ -59,6 +61,39 @@ export async function runInstallationDiagnostics({ window, database, safeStorage
   assert.equal(database.pragma('quick_check', { simple: true }), 'ok')
   await api('window.authApi.logout()')
   checks.push('integridad y cierre de sesión')
+  const loaded = once(window.webContents, 'did-finish-load')
+  window.webContents.reload()
+  await loaded
+  async function waitFor(expression) {
+    for (let attempt = 0; attempt < 100; attempt++) {
+      if (await evaluate(expression)) return
+      await setTimeout(50)
+    }
+    throw new Error('No se pudo verificar la interfaz de identidad.')
+  }
+  await waitFor('Boolean(document.querySelector(".system-about-trigger"))')
+  assert.equal(await evaluate('window.appInfo.version'), version)
+  await waitFor('document.querySelector(".company-symbol").complete')
+  assert.equal(await evaluate('document.querySelector(".company-symbol").naturalWidth'), 500)
+  assert.equal(await evaluate('document.querySelector(".company-symbol").naturalHeight'), 644)
+  assert.equal(
+    await evaluate('document.querySelector(".system-about-popover").matches(":popover-open")'),
+    false
+  )
+  assert.equal(await evaluate('document.body.innerText.includes("Edu Rubinho Puma Ccama")'), false)
+  await evaluate('document.querySelector(".system-about-trigger").click()')
+  await waitFor('document.querySelector(".system-about-popover").matches(":popover-open")')
+  assert.equal(
+    await evaluate('document.querySelector(".system-about-version").textContent'),
+    'Versión ' + version
+  )
+  assert.equal(
+    await evaluate('document.querySelector(".system-about-author").textContent'),
+    'Edu Rubinho Puma Ccama'
+  )
+  await evaluate('document.querySelector(".system-about-trigger").click()')
+  await waitFor('!document.querySelector(".system-about-popover").matches(":popover-open")')
+  checks.push('escudo, créditos y versión del paquete')
   return {
     ok: true,
     platform: process.platform,

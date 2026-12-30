@@ -65,8 +65,7 @@ revierte también la corrección. El registro vuelve a quedar pendiente de sincr
 El nombre y número de compañía se guardan en `configuracion` con control de versión. El
 encabezado los muestra tanto en Administración como en el inicio público. El resumen público
 solo devuelve estas dos claves; los metadatos de copias de seguridad permanecen protegidos.
-La zona horaria sigue fija en `America/Lima`. El símbolo de llama continúa siendo provisional
-hasta recibir un logo oficial; no se ha descargado ni inventado un emblema de compañía.
+La zona horaria sigue fija en `America/Lima`. El encabezado utiliza el escudo de Bomberos del Perú proporcionado por el usuario.
 
 ## Copias de seguridad
 

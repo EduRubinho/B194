@@ -37,7 +37,7 @@ solo tiene dos accesos. En ventanas pequeñas, los accesos pasan encima de la ta
 
 ## Alcance y estados
 
-- Símbolo provisional de Lucide; reemplazar por el logo oficial cuando sea proporcionado.
+- Escudo de Bomberos del Perú proporcionado por el usuario, conservando sus proporciones.
 - Reloj y fecha en la zona `America/Lima`, actualizados cada segundo.
 - Resumen vacío de vista previa: cero registros, sin personas ni asistencias ficticias.
 - Columnas previstas: código, grado, nombres, ingreso y permanencia.

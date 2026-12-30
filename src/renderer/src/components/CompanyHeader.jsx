@@ -1,4 +1,4 @@
-import { Flame } from 'lucide-react'
+import companyEmblem from '../../../../resources/company-emblem.jpg'
 import { formatDate, formatTime } from '../utils/dateTime'
 
 export default function CompanyHeader({ now, company }) {
@@ -6,9 +6,14 @@ export default function CompanyHeader({ now, company }) {
     <header className="company-header">
       <div className="page-width flex flex-wrap items-center justify-between gap-5 py-5">
         <div className="flex items-center gap-3.5">
-          <div className="company-symbol" title="Símbolo provisional de la compañía">
-            <Flame size={30} strokeWidth={1.8} aria-hidden="true" />
-          </div>
+          <img
+            className="company-symbol"
+            src={companyEmblem}
+            alt="Escudo del Cuerpo General de Bomberos Voluntarios del Perú"
+            width="52"
+            height="56"
+            draggable="false"
+          />
           <div>
             <p className="text-lg font-bold tracking-tight text-ink">
               {company?.name ?? 'Compañía de bomberos'}

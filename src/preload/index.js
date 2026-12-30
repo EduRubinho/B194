@@ -1,7 +1,9 @@
 import { contextBridge, ipcRenderer } from 'electron'
+import { version } from '../../package.json'
 
 // Exponer únicamente información de diagnóstico; nunca el IPC genérico ni Node.js.
 contextBridge.exposeInMainWorld('appInfo', {
+  version,
   platform: process.platform,
   versions: {
     electron: process.versions.electron,

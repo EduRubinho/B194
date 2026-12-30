@@ -664,15 +664,13 @@
     border-bottom: 1px solid var(--color-line);
   }
   .company-symbol {
-    display: grid;
-    place-items: center;
+    display: block;
     flex-shrink: 0;
     width: 52px;
     height: 56px;
-    border-radius: 12px 12px 20px 20px;
-    color: white;
-    background: var(--color-institutional);
+    object-fit: contain;
   }
+
   .company-clock {
     text-align: right;
   }
@@ -1217,5 +1215,105 @@
 @media (max-width: 700px) {
   .sync-status-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.connection-footer .page-width {
+  padding-inline-end: 24px;
+}
+.system-about-trigger {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: white;
+  color: var(--color-muted);
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+.system-about-trigger:hover,
+.system-about-trigger[aria-expanded='true'] {
+  color: var(--color-institutional);
+  border-color: var(--color-line);
+  background: #fafbfc;
+}
+.system-about-popover {
+  position: fixed;
+  inset: auto 12px 54px auto;
+  width: min(300px, calc(100vw - 24px));
+  max-height: calc(100dvh - 78px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 22px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: white;
+  color: var(--color-ink);
+  text-align: center;
+  box-shadow: 0 6px 24px rgb(36 39 44 / 10%);
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    display 140ms allow-discrete,
+    overlay 140ms allow-discrete;
+}
+.system-about-popover:popover-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+.system-about-popover h2 {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.system-about-version {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.system-about-popover hr {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+.system-about-description {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.system-about-author {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.system-about-author strong {
+  font-weight: 700;
+}
+.system-about-location {
+  margin-top: 10px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+@starting-style {
+  .system-about-popover:popover-open {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .system-about-trigger,
+  .system-about-popover {
+    transition: none;
   }
 }

@@ -32,8 +32,8 @@ la carpeta de instalación. Cambiar el nombre comercial o reinstalar no cambia e
 
 El usuario final no necesita instalar Node.js, npm ni SQLite por separado.
 El instalador no abre automáticamente la aplicación al terminar. La configuración
-`deleteAppDataOnUninstall: false` conserva datos al desinstalar. El icono rojo con llama es
-provisional y reemplaza al de Electron; se genera desde `build/icon.svg` con `npm run icons`.
+`deleteAppDataOnUninstall: false` conserva datos al desinstalar. El icono usa el escudo proporcionado de Bomberos del Perú, generado desde
+`resources/company-emblem.jpg` con `npm run icons`.
 
 ## Obtener el instalador con GitHub Actions
 

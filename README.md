@@ -103,8 +103,7 @@ El esquema, las migraciones y las pruebas están descritos en [docs/base-de-dato
   acceso a internet o a Google Sheets. El pie consulta el estado de sincronización, los pendientes
   y la última confirmación sin exponer el destino ni la credencial.
 - **Identidad:** el nombre y número se editan desde Configuración y se muestran en el
-  encabezado. El símbolo de llama es provisional; el logo oficial puede sustituirse en
-  `components/CompanyHeader.jsx` cuando se proporcione.
+  encabezado. El encabezado y los iconos usan el escudo proporcionado de Bomberos del Perú.
 - **Accesibilidad:** foco visible, enlace para saltar al contenido, diálogos nativos y
   desplazamiento horizontal de la tabla cuando no cabe en la ventana.
 
@@ -171,7 +170,7 @@ transitivas de empaquetado mediante overrides acotados: `semver` 7.8.6, `minimat
 y `tar` 8.2.3, junto con `node-gyp` 13.2.0 compatible con esa versión de tar. Se comprobó el empaquetado y el arranque con esas versiones. No se aplicó
 `npm audit fix --force`.
 
-ExcelJS mantiene `unzipper` 0.12.5 y `uuid` 11.1.1. Los iconos se generan desde `build/icon.svg`
+ExcelJS mantiene `unzipper` 0.12.5 y `uuid` 11.1.1. Los iconos se generan desde `resources/company-emblem.jpg`
 con `npm run icons`. Para ejecutar la revisión previa de distribución:
 
 ```bash

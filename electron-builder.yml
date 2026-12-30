@@ -18,6 +18,9 @@ win:
       arch:
         - x64
 nsis:
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
   artifactName: ${name}-${version}-windows-${arch}-setup.${ext}
   oneClick: false
   perMachine: false

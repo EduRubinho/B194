@@ -21,6 +21,7 @@ import { createSyncService } from './sync/syncService.js'
 import { createCredentialVault } from './sync/credentialVault.js'
 import { createGoogleSheetsClient } from './sync/googleSheetsClient.js'
 import { createSyncHandlers } from './ipc/syncHandlers.js'
+import appIcon from '../../build/icon.png?asset'
 
 const rendererUrl =
   is.dev && process.env.ELECTRON_RENDERER_URL
@@ -53,6 +54,7 @@ function createWindow() {
     minWidth: 800,
     minHeight: 600,
     title: 'Control de asistencia | Bomberos',
+    icon: appIcon,
     backgroundColor: '#f3f4f6',
     show: false,
     autoHideMenuBar: true,
@@ -84,6 +86,7 @@ function createWindow() {
 async function initializeApp() {
   await app.whenReady()
   electronApp.setAppUserModelId('pe.bomberos.asistencia')
+  if (process.platform === 'darwin') app.dock?.setIcon(appIcon)
 
   // Esta fase no utiliza cámara, micrófono, ubicación ni otros permisos web.
   session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => {
@@ -186,7 +189,12 @@ async function initializeApp() {
 
   await createWindow()
   if (diagnosticMode) {
-    const result = await runInstallationDiagnostics({ window: mainWindow, database, safeStorage })
+    const result = await runInstallationDiagnostics({
+      window: mainWindow,
+      database,
+      safeStorage,
+      version: app.getVersion()
+    })
     await new Promise((resolve) =>
       process.stdout.write(
         'ASISTENCIA_DIAGNOSTICO=' +

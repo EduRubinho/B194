@@ -4,6 +4,7 @@ import CompanyHeader from '../components/CompanyHeader'
 import AttendanceSummary from '../components/AttendanceSummary'
 import PresentPersonnel from '../components/PresentPersonnel'
 import ConnectionStatus from '../components/ConnectionStatus'
+import SystemAbout from '../components/SystemAbout'
 import AuthDialog from '../components/AuthDialog'
 import { useClock } from '../hooks/useClock'
 import { useDashboardSummary } from '../hooks/useDashboardSummary'
@@ -113,6 +114,7 @@ export default function HomePage({ onAdminAuthenticated, notice }) {
       </main>
 
       <ConnectionStatus />
+      <SystemAbout />
       {selectedFeature && (
         <AuthDialog
           mode={selectedFeature}
