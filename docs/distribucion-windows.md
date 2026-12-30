@@ -1,21 +1,21 @@
 # Distribución Windows · Fase 9
 
 El instalador **1.0.0 x64** fue generado y verificado en
-[GitHub Actions, ejecución 52688708219](https://github.com/EduRubinho/B194/actions/runs/52688708219)
-el 30/12/2026, desde el commit `230f1c1e6b4af3060e188ff8a4985dea772fd7d0`.
+[GitHub Actions, ejecución 52689754733](https://github.com/EduRubinho/B194/actions/runs/52689754733)
+el 30/12/2026, desde el commit `93e552f975960bf2603901b5679102a76530912f`.
 Pasaron las 90 pruebas, lint, auditoría, revisión del ASAR, diagnóstico de la aplicación Windows
 y la instalación/reinstalación/desinstalación conservando el archivo testigo de datos.
 El diagnóstico también comprobó el escudo, los créditos ocultos y la versión del paquete.
 La sincronización con Google fue confirmada por el usuario; las pruebas de distribución no
 usaron su cuenta de servicio ni escribieron en su hoja.
 
-El artefacto [asistencia-windows-x64-4](https://github.com/EduRubinho/B194/actions/runs/52688708219/artifacts/18215850165)
+El artefacto [asistencia-windows-x64-5](https://github.com/EduRubinho/B194/actions/runs/52689754733/artifacts/18215388158)
 contiene el `.exe` y su SHA256. Requiere iniciar sesión en GitHub y tiene la retención de 14 días
 configurada por el workflow. También se guardan los archivos descargados en `dist/` local.
 El SHA256 del instalador descargado se verificó contra el del artefacto:
 
 ```text
-8ebdf66c4447dd62f4f62af2bfbb790eb7973b09629c0945a846140f77c01561
+5b8c52616371cadfc75a197742ded3a73bf687c03614cd24fb098d96aca8bb7e
 ```
 
 ## Destino e identidad
