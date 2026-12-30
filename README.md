@@ -181,7 +181,7 @@ npm run smoke:installed -- "dist/mac-arm64/Control de Asistencia.app/Contents/Ma
 ```
 
 La app empaquetada se verificó en macOS y Windows CI. Descarga el instalador y su SHA256 desde
-[la ejecución aprobada de GitHub Actions](https://github.com/EduRubinho/B194/actions/runs/52577600290)
+[la ejecución aprobada de GitHub Actions](https://github.com/EduRubinho/B194/actions/runs/52688708219)
 o utiliza el archivo guardado en `dist/sistema-asistencia-1.0.0-windows-x64-setup.exe`.
 La firma de editor y las pruebas manuales en equipos Windows 10/11 siguen pendientes;
 consulta la guía de distribución.
